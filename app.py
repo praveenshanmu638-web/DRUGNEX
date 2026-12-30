@@ -106,7 +106,7 @@ if st.button(T["submit"], use_container_width=True):
 st.divider()
 st.markdown("### 📊 Admin Dashboard - Only For You")
 pwd = st.text_input("Admin Password", type="password")
-if pwd == "drugnex123":
+if pwd == st.secrets["ADMIN_PASSWORD"]:
     df = pd.read_csv(FILE)
     st.write(f"Total: {len(df)} | Serious: {len(df[df['Serious'].str.contains('Serious', na=False)])}")
     st.dataframe(df, use_container_width=True)
